@@ -1,0 +1,13 @@
+{
+  "enabledMcpjsonServers": ["obra"],
+  "permissions": {
+    "allow": [
+      "mcp__obra__start_interview",
+      "mcp__obra__ask",
+      "mcp__obra__wait_for_answer",
+      "mcp__obra__end_interview",
+      "Read(./stories/**)",
+      "Edit(./stories/**)"
+    ]
+  }
+}

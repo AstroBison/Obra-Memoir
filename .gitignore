@@ -14,3 +14,5 @@ playwright-report
 *.aac
 recordings/
 transcripts/
+stories/
+models/

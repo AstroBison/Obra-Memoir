@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "obra": {
+      "command": "node",
+      "args": ["interview/mcp.mjs"],
+      "env": { "OBRA_WAIT_SECONDS": "100" }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+/* Builds on ../../src/styles.css. Larger still, because this page is read from a chair. */
+main {
+  max-width: 60rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.words {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 1.5rem;
+}
+
+.question {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.question.long {
+  font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+}
+
+.hint {
+  margin: 1rem 0 0;
+  color: var(--quiet);
+  font-size: 1.25rem;
+}
+
+.hint .dot {
+  margin-right: 0.5rem;
+  color: var(--red);
+}
+
+.meter {
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.huge {
+  width: 100%;
+  min-height: 9rem;
+  margin: 0 0 1.5rem;
+  font-size: min(2.5rem, 11vw);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 1.5rem;
+}
+
+#trouble {
+  max-width: 60rem;
+  margin: 1rem auto;
+}
+
+#trouble button {
+  margin-top: 1rem;
+}
+
+@media (max-height: 50rem) {
+  .huge {
+    min-height: 6rem;
+    margin-bottom: 1rem;
+  }
+  .hint {
+    margin-top: 0.5rem;
+  }
+  .meter {
+    margin: 0.75rem 0;
+  }
+}
