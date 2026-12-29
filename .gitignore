@@ -1,0 +1,16 @@
+node_modules
+dist
+test-results
+playwright-report
+
+# This repository is public. Never commit real recordings, transcripts or keys.
+.env*
+*.webm
+*.mp4
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.aac
+recordings/
+transcripts/
