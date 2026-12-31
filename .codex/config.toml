@@ -1,0 +1,4 @@
+# Not tested yet.
+[mcp_servers.obra]
+command = "node"
+args = ["interview/mcp.mjs"]
