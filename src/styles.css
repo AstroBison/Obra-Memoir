@@ -1,0 +1,340 @@
+/* Sizes are in rem so browser zoom and text-size settings still apply.
+   Text and its background keep at least a 7:1 contrast (WCAG AAA). */
+:root {
+  --paper: #f4f6f1;
+  --card: #ffffff;
+  --ink: #14211f;
+  --quiet: #3b4a47;
+  --deep: #173f3a;
+  --red: #a61b1b;
+  --line: #5f706c;
+  --warn: #fff0d6;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 137.5%; /* 22px */
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+main {
+  max-width: 32rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
+h1,
+h2,
+p {
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h1:focus {
+  outline: none; /* focused only so screen readers announce the new screen */
+}
+
+.brand {
+  font-size: 1.25rem;
+  color: var(--deep);
+}
+
+h2 {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--deep);
+  border-radius: 1rem;
+  background: var(--card);
+  color: var(--deep);
+  font-weight: 700;
+  line-height: 1.2;
+  touch-action: manipulation; /* a double tap must not zoom */
+  -webkit-user-select: none;
+  user-select: none; /* a slow press must not select text */
+  -webkit-touch-callout: none;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.75;
+}
+
+:focus-visible {
+  outline: 5px solid #0b5fff;
+  outline-offset: 3px;
+}
+
+.big {
+  min-height: 4rem;
+  padding: 0.75rem 1rem;
+}
+
+.huge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 8rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  font-size: min(1.75rem, 11vw);
+}
+
+.primary,
+.pause,
+.play {
+  background: var(--deep);
+  color: #fff;
+}
+
+.record {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+
+.danger {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.dot {
+  flex: none;
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.stack {
+  display: grid;
+  gap: 1.25rem; /* wide gaps, so a shaky tap does not hit the next button */
+}
+
+.apart {
+  margin-top: 1.5rem;
+}
+
+.notice {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 0.4rem solid var(--deep);
+  border-radius: 0.5rem;
+  background: var(--card);
+}
+
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
+.notice h2 {
+  margin-top: 0;
+}
+
+.warning {
+  border-color: var(--red);
+  background: var(--warn);
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-height: 5rem;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.item strong,
+.item span {
+  display: block;
+}
+
+.item span {
+  margin-top: 0.25rem;
+  color: var(--quiet);
+}
+
+/* Recording */
+
+.recording {
+  display: flex;
+  flex-direction: column;
+}
+
+.recording .status {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.recording h1 .dot {
+  margin-right: 0.5rem;
+  color: var(--red);
+}
+
+.time {
+  margin: 0;
+  font-size: min(4rem, 20vw);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  height: 1.25rem;
+  margin: 0.5rem 0 1rem;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.meter div {
+  height: 100%;
+  background: var(--deep);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.recording .huge {
+  min-height: 10rem;
+  margin-bottom: 1.5rem;
+}
+
+/* One recording */
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+input:not([type='range']) {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 3px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.player {
+  margin: 1.5rem 0;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 3rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+input[type='range']::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+input[type='range']::-webkit-slider-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: -0.75rem;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--deep);
+  -webkit-appearance: none;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  background: var(--deep);
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7em), 1fr));
+  gap: 1rem;
+}
+
+.message:empty {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:active {
+    transform: none;
+  }
+}
+
+/* A phone held sideways: fit the timer and both buttons without scrolling. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .recording {
+    max-width: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .recording .controls {
+    flex: 1;
+  }
+  .recording .huge {
+    min-height: 6rem;
+  }
+}
