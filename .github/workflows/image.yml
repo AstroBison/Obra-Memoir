@@ -41,6 +41,7 @@ jobs:
           cache-to: type=gha,mode=max
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg # for the interview tests
       - name: Test the image
         run: |
           docker run -d --name obra-memoir -p 4173:8080 obra-memoir:test
