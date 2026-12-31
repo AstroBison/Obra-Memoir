@@ -1,0 +1,10 @@
+# Only what the image needs. Stories, recordings and keys can never end up in it.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!index.html
+!public
+!src
+!docker

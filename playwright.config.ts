@@ -15,5 +15,10 @@ export default defineConfig({
     hasTouch: true,
   },
   // The real build is tested, including its content security policy.
-  webServer: { command: 'npm run build && npm run preview -- --port 4173 --strictPort', port: 4173 },
+  // OBRA_TEST_RUNNING=1 tests what already answers on that port instead, such as the Docker image.
+  webServer: {
+    command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+    port: 4173,
+    reuseExistingServer: process.env.OBRA_TEST_RUNNING === '1',
+  },
 })
