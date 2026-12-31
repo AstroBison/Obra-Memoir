@@ -2,9 +2,8 @@
 # Only the app's code is published. Recordings never leave the phone they were made on.
 name: Publish website
 
+# Runs only when started by hand from the Actions tab. image.yml is the automatic one.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

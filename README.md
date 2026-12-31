@@ -29,7 +29,10 @@ npm test        # builds the app, then tests it in Chromium with a made-up micro
 
 The tests need Chromium once: `npx playwright install chromium`.
 
-Phones only allow the microphone on `https` addresses, so trying it on a real phone needs a published copy. `.github/workflows/pages.yml` publishes to GitHub Pages from `main`, once Pages is set to "GitHub Actions" in the repository settings.
+Phones only allow the microphone on `https` addresses, so using it on a real phone needs a published copy:
+
+- **On your own server:** a Docker image is published on every change to `main`. [Host it yourself](docs/self-hosting.md) has the steps, including Unraid.
+- **Without a server:** set Pages to "GitHub Actions" in the repository settings, then run "Publish website" from the Actions tab.
 
 ## Live interviews with an AI
 
